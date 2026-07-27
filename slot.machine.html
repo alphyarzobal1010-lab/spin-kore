@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lucky Slot Machine</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,Helvetica,sans-serif;
+}
+
+body{
+
+background:linear-gradient(135deg,#1d1d1d,#000);
+color:white;
+text-align:center;
+padding:40px;
+
+}
+
+.container{
+
+max-width:900px;
+margin:auto;
+
+}
+
+h1{
+
+font-size:45px;
+margin-bottom:20px;
+color:gold;
+text-shadow:0 0 15px gold;
+
+}
+
+.controls{
+
+margin-bottom:25px;
+
+}
+
+label{
+
+font-size:20px;
+
+}
+
+input[type=range]{
+
+width:250px;
+margin-left:10px;
+
+}
+
+#chanceText{
+
+font-size:20px;
+color:gold;
+
+}
+
+.slots{
+
+display:flex;
+justify-content:center;
+gap:25px;
+margin:40px;
+
+}
+
+.slots img{
+
+width:170px;
+height:170px;
+background:white;
+padding:10px;
+border-radius:15px;
+border:6px solid gold;
+box-shadow:0 0 20px gold;
+
+}
+
+.spin{
+
+animation:spin .15s linear infinite;
+
+}
+
+@keyframes spin{
+
+0%{
+
+transform:translateY(-10px);
+
+}
+
+50%{
+
+transform:translateY(10px);
+
+}
+
+100%{
+
+transform:translateY(-10px);
+
+}
+
+}
+
+button{
+
+padding:15px 35px;
+font-size:22px;
+border:none;
+border-radius:12px;
+background:gold;
+cursor:pointer;
+font-weight:bold;
+margin:10px;
+
+}
+
+button:hover{
+
+transform:scale(1.05);
+
+}
+
+.ticketArea{
+
+margin-top:25px;
+
+}
+
+.ticket{
+
+background:#2b2b2b;
+padding:15px;
+border-radius:12px;
+display:inline-block;
+margin:10px;
+border:2px solid gold;
+
+}
+
+.ticket button{
+
+font-size:18px;
+
+}
+
+#result{
+
+font-size:35px;
+font-weight:bold;
+margin-top:30px;
+min-height:45px;
+
+}
+
+.win{
+
+color:lime;
+animation:flash .5s infinite;
+
+}
+
+.lose{
+
+color:red;
+
+}
+
+@keyframes flash{
+
+50%{
+
+opacity:.2;
+
+}
+
+}
+
+.info{
+
+margin-top:20px;
+font-size:22px;
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🎰 SCATTER NI KORE 🎰</h1>
+
+<div class="controls">
+
+<label>
+
+Winning Chance
+
+</label>
+
+<input
+type="range"
+id="winChance"
+min="0"
+max="100"
+value="30">
+
+<span id="chanceText">
+
+30%
+
+</span>
+
+</div>
+
+<div class="slots">
+
+<img id="slot1" src="c:\Users\admin\Desktop\html site\download (7).jfif">
+
+<img id="slot2" src="c:\Users\admin\Desktop\html site\download (4).jfif">
+
+<img id="slot3" src="c:\Users\admin\Desktop\html site\download (5).jfif">
+
+</div>
+
+<button
+id="spinBtn"
+onclick="spin()">
+
+🎰 SPIN (5)
+
+</button>
+
+<div class="info">
+
+Remaining Spins:
+
+<span id="spinCount">
+
+5
+
+</span>
+
+</div>
+
+<div class="ticketArea">
+
+<div class="ticket">
+
+<h3>🎟 1 Free Spin</h3>
+
+<button onclick="useTicket1()">
+
+Use Ticket
+
+</button>
+
+</div>
+
+<div class="ticket">
+
+<h3>🎫 5 Free Spins</h3>
+
+<button onclick="useTicket5()">
+
+Use Ticket
+
+</button>
+
+</div>
+
+</div>
+
+<h2 id="result"></h2>
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+<script>
+
+// ==== PART 2 STARTS HERE ====
+const images=[
+
+"download (6).jfif",
+"download (7).jfif",
+"download (4).jfif",
+"download (5).jfif",
+
+
+];
+
+// Starting spins
+let spins=5;
+
+// Free tickets
+let ticket1=1;
+let ticket5=1;
+
+// Shortcuts
+const slot1=document.getElementById("slot1");
+const slot2=document.getElementById("slot2");
+const slot3=document.getElementById("slot3");
+
+const spinBtn=document.getElementById("spinBtn");
+const spinCount=document.getElementById("spinCount");
+
+const chance=document.getElementById("winChance");
+const chanceText=document.getElementById("chanceText");
+
+const result=document.getElementById("result");
+
+// -----------------------------
+
+chance.oninput=function(){
+
+chanceText.innerHTML=this.value+"%";
+
+}
+
+// -----------------------------
+
+function updateDisplay(){
+
+spinBtn.innerHTML="🎰 SPIN ("+spins+")";
+
+spinCount.innerHTML=spins;
+
+}
+
+// -----------------------------
+
+function randomImage(){
+
+return images[Math.floor(Math.random()*images.length)];
+
+}
+
+// -----------------------------
+
+function spin(){
+
+if(spins<=0){
+
+alert("No spins remaining!");
+
+return;
+
+}
+
+
+spins--;
+
+updateDisplay();
+
+result.innerHTML="";
+
+result.className="";
+
+// Start animation
+
+slot1.classList.add("spin");
+slot2.classList.add("spin");
+slot3.classList.add("spin");
+
+// Spin images
+
+let animation=setInterval(function(){
+
+slot1.src=randomImage();
+
+slot2.src=randomImage();
+
+slot3.src=randomImage();
+
+},100);
+
+// Stop after 2 seconds
+
+setTimeout(function(){
+
+clearInterval(animation);
+
+slot1.classList.remove("spin");
+slot2.classList.remove("spin");
+slot3.classList.remove("spin");
+
+finishSpin();
+
+},2000);
+
+}
+
+// -----------------------------
+
+function finishSpin(){
+
+let percent=parseInt(chance.value);
+
+let random=Math.random()*100;
+
+// WIN
+
+if(random<percent){
+
+let winner=randomImage();
+
+slot1.src=winner;
+slot2.src=winner;
+slot3.src=winner;
+
+result.innerHTML="🎉 JACKPOT! YOU WIN!";
+result.className="win";
+fireworks();
+
+
+
+// Chance to receive tickets
+
+let bonus=Math.random();
+
+if(bonus<0.25){
+
+ticket1++;
+
+alert("🎟 You received a 1 FREE SPIN ticket!");
+
+}
+
+else if(bonus<0.35){
+
+ticket5++;
+
+alert("🎫 You received a 5 FREE SPINS ticket!");
+
+}
+
+}
+else{
+
+slot1.src=randomImage();
+
+slot2.src=randomImage();
+
+slot3.src=randomImage();
+        // Prevent accidental win when losing
+
+        while(
+
+            slot1.src===slot2.src &&
+            slot2.src===slot3.src
+
+        ){
+
+            slot3.src=randomImage();
+
+        }
+
+        result.innerHTML="❌ TRY AGAIN!";
+
+        result.className="lose";
+
+    }
+
+    updateDisplay();
+
+}
+
+// ---------------------------------
+// 1 FREE SPIN TICKET
+// ---------------------------------
+
+function useTicket1(){
+
+    if(ticket1<=0){
+
+        alert("No 1 Free Spin Tickets!");
+
+        return;
+
+    }
+
+    ticket1--;
+
+    spins++;
+
+    updateDisplay();
+
+    alert("+1 Spin Added!");
+
+}
+
+// ---------------------------------
+// 5 FREE SPINS TICKET
+// ---------------------------------
+
+function useTicket5(){
+
+    if(ticket5<=0){
+
+        alert("No 5 Free Spin Tickets!");
+
+        return;
+
+    }
+
+    ticket5--;
+
+    spins+=5;
+
+    updateDisplay();
+
+    alert("+5 Spins Added!");
+
+}
+
+// ---------------------------------
+
+updateDisplay();
+
+// ===== PART 4 STARTS HERE =====
+// Update the ticket display (optional if you add these IDs in your HTML)
+
+function updateTicketDisplay(){
+
+    const ticket1Element=document.getElementById("ticket1Count");
+    const ticket5Element=document.getElementById("ticket5Count");
+
+    if(ticket1Element){
+        ticket1Element.innerHTML=ticket1;
+    }
+
+    if(ticket5Element){
+        ticket5Element.innerHTML=ticket5;
+    }
+
+}
+
+// Update both displays whenever something changes
+
+const oldUpdateDisplay=updateDisplay;
+
+updateDisplay=function(){
+
+    oldUpdateDisplay();
+
+    updateTicketDisplay();
+
+};
+
+// Initialize displays
+
+updateDisplay();
+function fireworks(){
+
+    var duration = 3000;
+    var end = Date.now() + duration;
+
+    (function frame(){
+
+        confetti({
+
+            particleCount:6,
+            angle:60,
+            spread:70,
+            origin:{x:0}
+
+        });
+
+        confetti({
+
+            particleCount:6,
+            angle:120,
+            spread:70,
+            origin:{x:1}
+
+        });
+
+        if(Date.now() < end){
+
+            requestAnimationFrame(frame);
+
+        }
+
+    }());
+
+}
+</script>
+
+</body>
+</html>
